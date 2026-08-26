@@ -5,11 +5,20 @@
 [ext_resource type="PackedScene" uid="uid://cgg0amkqs5ofs" path="res://scenes/Projectiles/bullet.tscn" id="2_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://4tutmwnxqm2p" path="res://scenes/enemies/enemy_1.tscn" id="3_sugp2"]
 [ext_resource type="PackedScene" uid="uid://b8nxnqy3k3gxe" path="res://scenes/enemies/kamikaze_drone.tscn" id="3_tbgi4"]
-[ext_resource type="Shader" uid="uid://dkoumm573mkyi" path="res://scenes/main.gdshader" id="6_tefeu"]
+[ext_resource type="Shader" uid="uid://cue78w0y7yfuk" path="res://assets/shaders/environment/sky shaders/sky.gdshader" id="6_tefeu"]
+[ext_resource type="Texture2D" uid="uid://5fv10erdam4f" path="res://assets/shaders/environment/sky shaders/sky_noise.png" id="7_o6xl0"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jyhfs"]
 render_priority = 0
 shader = ExtResource("6_tefeu")
+shader_parameter/noise_texture = ExtResource("7_o6xl0")
+shader_parameter/sky_color = Color(0.5058824, 0.8627451, 1, 0)
+shader_parameter/cloud_color = Color(1, 1, 1, 1)
+shader_parameter/scroll_speed = 0.05
+shader_parameter/cloud_scale = 0.3
+shader_parameter/cloud_threshold = 0.4
+shader_parameter/cloud_softness = 0.4
+shader_parameter/scroll_direction = Vector2(0, -1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_mkcvk"]
 material = SubResource("ShaderMaterial_jyhfs")
