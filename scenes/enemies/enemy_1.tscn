@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://4tutmwnxqm2p"]
+
+[ext_resource type="Script" uid="uid://bxg7exthuha27" path="res://scripts/enemies/enemy_1.gd" id="1_db084"]
+[ext_resource type="PackedScene" uid="uid://cgg0amkqs5ofs" path="res://scenes/Projectiles/bullet.tscn" id="2_lsxte"]
+[ext_resource type="PackedScene" uid="uid://dk5gfj7n4utxi" path="res://assets/models/enemies/drone/drone.glb" id="3_jv4hc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gywp8"]
+
+[node name="enemy1" type="CharacterBody3D" unique_id=1286273731]
+collision_mask = 2
+script = ExtResource("1_db084")
+bullet_scene = ExtResource("2_lsxte")
+
+[node name="drone" parent="." unique_id=1494270213 instance=ExtResource("3_jv4hc")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=556608651]
+shape = SubResource("BoxShape3D_gywp8")
+
+[node name="ShootPoint" type="Node3D" parent="." unique_id=1035219884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.2863743)
+
+[node name="TimeBetweenShots" type="Timer" parent="." unique_id=1363529261]
+autostart = true
+
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="." unique_id=1603418953]
+
+[connection signal="tree_exited" from="drone" to="." method="_on_drone_tree_exited"]
+[connection signal="timeout" from="TimeBetweenShots" to="." method="_on_time_between_shots_timeout"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier3D" to="." method="_on_visible_on_screen_notifier_3d_screen_exited"]

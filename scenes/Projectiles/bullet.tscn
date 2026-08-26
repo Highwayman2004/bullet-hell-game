@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cgg0amkqs5ofs"]
+
+[ext_resource type="Script" uid="uid://breesllbasgok" path="res://scripts/projectiles/bullet.gd" id="1_a64qx"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_mkcvk"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_mkcvk"]
+radius = 0.5030108
+
+[node name="Bullet" type="Area3D" unique_id=14451146]
+script = ExtResource("1_a64qx")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1677305795]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+mesh = SubResource("SphereMesh_mkcvk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1475774835]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+shape = SubResource("SphereShape3D_mkcvk")
+
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="." unique_id=434495342]
+aabb = AABB(-0.09492372, -0.09950863, -0.08951608, 0.18984744, 0.19901726, 0.17903216)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier3D" to="." method="_on_visible_on_screen_notifier_3d_screen_exited"]

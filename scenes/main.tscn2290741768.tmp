@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://72d1m45honu6"]
+
+[ext_resource type="Script" uid="uid://dnl2ni70klka2" path="res://scripts/levels/levelTest.gd" id="1_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://dmm4qamxi7aul" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://cgg0amkqs5ofs" path="res://scenes/Projectiles/bullet.tscn" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://4tutmwnxqm2p" path="res://scenes/enemies/enemy_1.tscn" id="3_sugp2"]
+
+[node name="Node" type="Node" unique_id=2130071883 node_paths=PackedStringArray("waypoints", "drones")]
+script = ExtResource("1_jyhfs")
+waypoints = [NodePath("Waypoint1"), NodePath("Waypoint2")]
+drones = [NodePath("enemy1"), NodePath("enemy2")]
+
+[node name="Player" parent="." unique_id=362518080 groups=["player"] instance=ExtResource("1_o5qli")]
+bullet_scene = ExtResource("2_0wfyh")
+time_bet_bullets = 0.05
+
+[node name="Camera3D2" type="Camera3D" parent="." unique_id=236474388]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.19107246, 47.68015, -6.4318447)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1978904147]
+transform = Transform3D(1, 0, 0, 0, 0.7277745, 0.6858165, 0, -0.6858165, 0.7277745, 0, 1.3121066, 1.5152133)
+
+[node name="enemy1" parent="." unique_id=1286273731 groups=["enemies"] instance=ExtResource("3_sugp2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -79.01541, 0, -42.643055)
+
+[node name="enemy2" parent="." unique_id=814125901 groups=["enemies"] instance=ExtResource("3_sugp2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.00975, 0, -42.643055)
+
+[node name="Waypoint1" type="Node3D" parent="." unique_id=210602997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.985779, 0, -31.927118)
+
+[node name="Waypoint2" type="Node3D" parent="." unique_id=569705380]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.176771, 0, -31.927118)
+
+[node name="LevelTimer" type="Timer" parent="." unique_id=1595681842]
+wait_time = 20.0
+one_shot = true
